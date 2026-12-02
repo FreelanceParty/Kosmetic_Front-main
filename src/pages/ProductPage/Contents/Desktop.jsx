@@ -58,7 +58,7 @@ const Desktop = ({
 				</div>
 				<div className="flex flex-col gap-[50px]">
 					<div className="flex gap-10">
-						<div className="relative flex items-center justify-center w-1/2 aspect-square">
+						<div className="relative self-start flex items-center justify-center w-1/2 aspect-square">
 							<img className="absolute inset-0 w-full h-full object-contain" src={product.images} alt="product" fetchPriority="high"/>
 							<ProductTags product={product} classes="top-6 gap-6"/>
 						</div>
