@@ -30,6 +30,7 @@ const emptyForm = {
 	gender:         "",
 	new:            false,
 	sale:           false,
+	christmasGlow:  false,
 };
 
 // поля, які обов'язкові на бекенді (addSchema)
@@ -150,6 +151,7 @@ const Products = () => {
 				gender:         p.gender ?? "",
 				new:            Boolean(p.new),
 				sale:           Boolean(p.sale),
+				christmasGlow:  Boolean(p.christmasGlow),
 			});
 			setEditingId(p.id);
 			setQuery("");
@@ -185,6 +187,7 @@ const Products = () => {
 			gender:         form.gender.trim(),
 			new:            Boolean(form.new),
 			sale:           Boolean(form.sale),
+			christmasGlow:  Boolean(form.christmasGlow),
 		};
 		// id: для нового генеруємо унікальний, для редагування лишаємо наявний
 		const providedId = String(form.id).trim();
@@ -367,6 +370,10 @@ const Products = () => {
 					<label className="flex items-center gap-2 cursor-pointer">
 						<input type="checkbox" name="sale" checked={form.sale} onChange={handleChange}/>
 						<span className="text-sm font-medium">Акція</span>
+					</label>
+					<label className="flex items-center gap-2 cursor-pointer">
+						<input type="checkbox" name="christmasGlow" checked={form.christmasGlow} onChange={handleChange}/>
+						<span className="text-sm font-medium">Christmas Glow (лише роздріб і гості)</span>
 					</label>
 				</div>
 

@@ -7,7 +7,7 @@ import Details from "../Sections/Details";
 import {useSelector} from "react-redux";
 import {getIsAdmin, getOptUser, getDropUser} from "../../../redux/auth/selectors";
 import {resolveUserPrice, resolveUserPriceOld, getPriceLabel} from "../../../utils/helpers/priceByUser";
-import Tag from "../../../components/ProductSlider/ProductCard/_elements/Tag";
+import {ProductTags} from "../../../components/ProductSlider/ProductCard/_elements/Tag";
 import Input from "../../../components/Input/Input";
 import ProductSlider from "../../../components/ProductSlider/ProductSlider";
 import starPercentageIcon from "../../../assets/icons/star_percentage.svg";
@@ -60,12 +60,7 @@ const Desktop = ({
 					<div className="flex gap-10">
 						<div className="relative flex items-center justify-center w-1/2 aspect-square">
 							<img className="absolute inset-0 w-full h-full object-contain" src={product.images} alt="product" fetchPriority="high"/>
-							{(product.sale || product.new) &&
-								<div className="absolute top-6 right-0 flex flex-col gap-6 z-9">
-									{product.sale && <Tag isSale={true}/>}
-									{product.new && <Tag isSale={false}/>}
-								</div>
-							}
+							<ProductTags product={product} classes="top-6 gap-6"/>
 						</div>
 						<div className="flex flex-col gap-10 w-1/2">
 							<div className="flex flex-col gap-[30px]">

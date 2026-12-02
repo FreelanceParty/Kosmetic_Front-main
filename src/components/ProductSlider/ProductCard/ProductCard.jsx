@@ -9,7 +9,7 @@ import {trackAddToCart} from "../../../ads/AdEvents";
 import {trackCartAdd} from "../../../ads/Ecommerce";
 import {useItemSelect} from "../../../ads/useEcommerceTracking";
 import {useEffect, useState} from "react";
-import Tag from "./_elements/Tag";
+import {ProductTags} from "./_elements/Tag";
 import {toast} from "react-toastify";
 import buyMobileIcon from "../../../assets/icons/buy_mobile.svg";
 
@@ -100,12 +100,7 @@ const ProductCard = ({product, isSlider = false, eager = false}) => {
 			>
 				<div className="relative flex items-center justify-center w-full h-[160px]">
 					<img className="w-full h-full object-contain" src={product.images} alt="product" loading={eager ? "eager" : "lazy"}/>
-					{(product.sale || product.new) &&
-						<div className="absolute top-3 right-0 flex flex-col gap-3 z-9">
-							{product.sale && <Tag isSale={true}/>}
-							{product.new && <Tag isSale={false}/>}
-						</div>
-					}
+					<ProductTags product={product} classes="top-3 gap-3"/>
 				</div>
 				<div className="flex flex-col gap-4 py-3 px-[10px]">
 					<div className="flex flex-col gap-3">
@@ -151,12 +146,7 @@ const ProductCard = ({product, isSlider = false, eager = false}) => {
 			>
 				<div className="relative flex items-center justify-center w-full h-[300px]">
 					<img className="w-full h-full object-contain" src={product.images} alt="product" loading={eager ? "eager" : "lazy"}/>
-					{(product.sale || product.new) &&
-						<div className="absolute top-4 right-0 flex flex-col gap-4 z-9">
-							{product.sale && <Tag isSale={true}/>}
-							{product.new && <Tag isSale={false}/>}
-						</div>
-					}
+					<ProductTags product={product} classes="top-4 gap-4"/>
 				</div>
 				<div className="flex flex-col gap-2 lg:gap-5 py-2 lg:py-5 px-1 lg:px-3">
 					<div className="flex justify-between">

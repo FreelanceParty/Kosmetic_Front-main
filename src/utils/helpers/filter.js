@@ -21,6 +21,21 @@ export const defaultFilters = [
 	},
 ];
 
+const christmasOption = {
+	id:    'christmas',
+	title: 'Christmas Glow',
+	style: 'text-[#214E34]',
+};
+
+export const getDefaultFilters = (products = []) => {
+	if (!products.some(p => p.christmasGlow)) {
+		return defaultFilters;
+	}
+	return defaultFilters.map(group => group.id === 'new-and-offers'
+		? {...group, options: [christmasOption, ...group.options]}
+		: group);
+};
+
 export const statusFilters = [
 	{
 		order: 1,
@@ -105,10 +120,11 @@ export const applyFiltersToProducts = (products, filters, priceFilter, brands = 
 	if (filters.length > 0) {
 		const isNew = filters.includes('new');
 		const isSale = filters.includes('sale');
-		if (isNew || isSale) {
-			products = products.filter(i => (isNew && i.new === true) || (isSale && i.sale === true));
+		const isChristmas = filters.includes('christmas');
+		if (isNew || isSale || isChristmas) {
+			products = products.filter(i => (isNew && i.new === true) || (isSale && i.sale === true) || (isChristmas && i.christmasGlow === true));
 		}
-		const excludedSlugs = ['sale', 'new'];
+		const excludedSlugs = ['sale', 'new', 'christmas'];
 		const filterIds = filters.filter(id => !excludedSlugs.includes(id));
 		if (filterIds.length > 0) {
 			products = filterProductsByFilterIds(products, filterIds);

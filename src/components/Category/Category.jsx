@@ -9,7 +9,7 @@ import Filter from "./_elements/Filter";
 import BrandFilter from "./_elements/BrandFilter";
 import PriceFilter from "./_elements/PriceFilter";
 import {combinedSortComparator, sortOptions} from "../../utils/helpers/sort";
-import {applyFiltersToProducts, defaultFilters, getConvertedFiltersForProducts} from "../../utils/helpers/filter";
+import {applyFiltersToProducts, defaultFilters, getConvertedFiltersForProducts, getDefaultFilters} from "../../utils/helpers/filter";
 import {useSelector} from "react-redux";
 import {getOptUser, getDropUser} from "../../redux/auth/selectors";
 import {resolveUserPrice} from "../../utils/helpers/priceByUser";
@@ -183,7 +183,7 @@ const Category = () => {
 				setCurrentPageItems(products.slice(0, pageSize))
 				setTotalPages(Math.ceil(products.length / pageSize));
 				const allFilters = await getConvertedFiltersForProducts(products);
-				const merged = [...defaultFilters, ...allFilters];
+				const merged = [...getDefaultFilters(products), ...allFilters];
 				merged.sort((a, b) => a.order - b.order);
 				setFilters(merged);
 

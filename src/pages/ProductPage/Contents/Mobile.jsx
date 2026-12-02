@@ -6,7 +6,7 @@ import Details from "../Sections/Details";
 import {useSelector} from "react-redux";
 import {getIsAdmin, getOptUser, getDropUser} from "../../../redux/auth/selectors";
 import {resolveUserPrice, resolveUserPriceOld, getPriceLabel} from "../../../utils/helpers/priceByUser";
-import Tag from "../../../components/ProductSlider/ProductCard/_elements/Tag";
+import {ProductTags} from "../../../components/ProductSlider/ProductCard/_elements/Tag";
 import Input from "../../../components/Input/Input";
 import ProductSlider from "../../../components/ProductSlider/ProductSlider";
 import starPercentageIcon from "../../../assets/icons/star_percentage.svg";
@@ -45,12 +45,7 @@ const Mobile = ({
 			<div className="flex flex-col items-center">
 				<div className="relative w-full aspect-square flex items-center justify-center mb-6">
 					<img className="absolute inset-0 w-full h-full object-contain" src={product.images} alt="product" fetchPriority="high"/>
-					{(product.sale || product.new) &&
-						<div className="absolute top-4 right-0 flex flex-col gap-4 z-9">
-							{product.sale && <Tag isSale={true}/>}
-							{product.new && <Tag isSale={false}/>}
-						</div>
-					}
+					<ProductTags product={product} classes="top-4 gap-4"/>
 				</div>
 				<div className="flex flex-col gap-8 w-full">
 					<div className="flex flex-col gap-6">

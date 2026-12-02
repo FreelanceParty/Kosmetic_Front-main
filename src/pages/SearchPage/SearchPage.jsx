@@ -8,7 +8,7 @@ import Filter from "../../components/Category/_elements/Filter";
 import BrandFilter from "../../components/Category/_elements/BrandFilter";
 import PriceFilter from "../../components/Category/_elements/PriceFilter";
 import {combinedSortComparator, sortOptions} from "../../utils/helpers/sort";
-import {applyFiltersToProducts, defaultFilters, getConvertedFiltersForProducts} from "../../utils/helpers/filter";
+import {applyFiltersToProducts, defaultFilters, getConvertedFiltersForProducts, getDefaultFilters} from "../../utils/helpers/filter";
 import {useSelector} from "react-redux";
 import {getOptUser, getDropUser} from "../../redux/auth/selectors";
 import {resolveUserPrice} from "../../utils/helpers/priceByUser";
@@ -55,8 +55,8 @@ const SearchPage = () => {
 
 	const isTextSearch = Boolean(searchText?.trim());
 	const itemList = useItemListView(currentPageItems, {
-		listId:   isTextSearch ? "search" : (["sale", "new"].includes(searchMarker) ? searchMarker : "catalog"),
-		listName: isTextSearch ? "Пошук" : ({sale: "Знижки", new: "Новинки"}[searchMarker] ?? "Каталог"),
+		listId:   isTextSearch ? "search" : (["sale", "new", "christmas"].includes(searchMarker) ? searchMarker : "catalog"),
+		listName: isTextSearch ? "Пошук" : ({sale: "Знижки", new: "Новинки", christmas: "Christmas Glow"}[searchMarker] ?? "Каталог"),
 		isSearch: isTextSearch,
 		isLoading: loading,
 	});
@@ -99,7 +99,7 @@ const SearchPage = () => {
 	}
 
 	useEffect(() => {
-		if (searchMarker === 'new' || searchMarker === 'sale') {
+		if (['new', 'sale', 'christmas'].includes(searchMarker)) {
 			setChosenFilters([searchMarker]);
 		}
 	}, [searchParams])
@@ -135,7 +135,7 @@ const SearchPage = () => {
 				setCurrentPageItems(products.slice(0, pageSize))
 				setTotalPages(Math.ceil(products.length / pageSize));
 				const allFilters = await getConvertedFiltersForProducts(products);
-				const merged = [...defaultFilters, ...allFilters];
+				const merged = [...getDefaultFilters(products), ...allFilters];
 				merged.sort((a, b) => a.order - b.order);
 				setFilters(merged);
 
@@ -160,7 +160,7 @@ const SearchPage = () => {
 		};
 
 		fetchProducts();
-	}, [searchText]);
+	}, [searchText, isOptUser, isDropUser]);
 
 	useEffect(() => {
 		if (!initialProducts) {
