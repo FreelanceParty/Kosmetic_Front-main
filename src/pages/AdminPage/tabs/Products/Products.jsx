@@ -101,7 +101,7 @@ const Products = () => {
 		const t = setTimeout(async () => {
 			try {
 				const {data} = await axios.get(`${API_URL}/goods/search`, {
-					params: {q, limit: 15},
+					params: {q, limit: 15, admin: 1},
 					signal: controller.signal,
 				});
 				setResults(Array.isArray(data?.hits) ? data.hits : []);
@@ -125,7 +125,7 @@ const Products = () => {
 	const loadProduct = async (product) => {
 		try {
 			// беремо канонічний документ з бази за числовим id
-			const {data} = await axios.get(`${API_URL}/goods/${product.id}`);
+			const {data} = await axios.get(`${API_URL}/goods/${product.id}`, {params: {admin: 1}});
 			const p = data || product;
 			setForm({
 				id:             p.id ?? "",

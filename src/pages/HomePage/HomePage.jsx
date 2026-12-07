@@ -38,12 +38,16 @@ const HomePage = () => {
 
 				const reviewsWithProducts = await Promise.all(
 					randomReviews.map(async (review) => {
-						const productResponse = await axios.get(`${API_URL}/goods/${review.productId}`);
-						return {...review, product: productResponse.data};
+						try {
+							const productResponse = await axios.get(`${API_URL}/goods/${review.productId}`);
+							return {...review, product: productResponse.data};
+						} catch {
+							return null;
+						}
 					})
 				);
 
-				setProductReviews(reviewsWithProducts);
+				setProductReviews(reviewsWithProducts.filter(Boolean));
 			} catch (e) {
 				console.error(e);
 			}
