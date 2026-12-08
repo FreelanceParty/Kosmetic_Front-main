@@ -54,9 +54,10 @@ export function getUserSortFunction(optionId) {
 
 export function saleNewComparator(a, b) {
 	const priorityOf = (item) => {
-		if (item.sale) return 0;
-		if (item.new) return 1;
-		return 2;
+		if (item.christmasGlow) return 0;
+		if (item.sale) return 1;
+		if (item.new) return 2;
+		return 3;
 	};
 
 	return priorityOf(a) - priorityOf(b);
