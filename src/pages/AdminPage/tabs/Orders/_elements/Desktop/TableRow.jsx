@@ -2,6 +2,7 @@ import React, {useEffect, useRef, useState} from "react";
 import StatusOptions from "../StatusOptions";
 import TableCell from "./TableCell";
 import EditIcon from "../../../../../../components/Icons/EditIcon";
+import CrmStatus from "../CrmStatus";
 import axios from "axios";
 import {toast} from "react-toastify";
 import MiniChevronIcon from "../../../../../../components/Icons/MiniChevronIcon";
@@ -69,7 +70,7 @@ const TableRow = ({order, isSelected, onRowClick, onEditClick}) => {
 	return (
 		<div
 			onClick={() => onRowClick(order.orderNumber)}
-			className={`grid grid-cols-[165px_230px_182px_148px_140px_208px_110px] ${selectionClasses}`}
+			className={`grid grid-cols-[165px_210px_182px_110px_130px_188px_150px_110px] ${selectionClasses}`}
 		>
 			<TableCell title={order.orderNumber}/>
 			<TableCell title={`${order.firstName} ${order.lastName}`}/>
@@ -85,6 +86,9 @@ const TableRow = ({order, isSelected, onRowClick, onEditClick}) => {
 			<TableCell title={order.createdAt.substr(0, 10)}/>
 			<TableCell title={order.amount.toFixed(2)}/>
 			<TableCell title={order.paymentMethod}/>
+			<div className="flex items-center pl-[14px] h-[42px]">
+				<CrmStatus orderId={order._id} crm={order.crm}/>
+			</div>
 			<div className={`flex items-center justify-center h-[42px] ${selectionClasses}`}>
 				<div className={`flex items-center justify-center h-[30px] w-[30px] rounded-full bg-gray-200 cursor-pointer`} onClick={onEditClick}>
 					<EditIcon classes="h-2 w-2"/>

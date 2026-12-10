@@ -2,6 +2,7 @@ import Button from "../../../../../../components/ButtonNew/Button";
 import MiniChevronIcon from "../../../../../../components/Icons/MiniChevronIcon";
 import StatusOptions from "../StatusOptions";
 import React, {useEffect, useRef, useState} from "react";
+import CrmStatus from "../CrmStatus";
 import axios from "axios";
 import {toast} from "react-toastify";
 
@@ -92,6 +93,10 @@ const OrderCard = ({order, onEditClick}) => {
 				<div className="flex justify-between gap-4 text-sm">
 					<div className="leading-[22px] text-nowrap">Фін. статус</div>
 					<div className="font-medium leading-[22px] line-clamp-1">{order.paymentMethod}</div>
+				</div>
+				<div className="flex justify-between gap-4 text-sm">
+					<div className="leading-[22px] text-nowrap">CRM</div>
+					<CrmStatus orderId={order._id} crm={order.crm}/>
 				</div>
 			</div>
 			<Button

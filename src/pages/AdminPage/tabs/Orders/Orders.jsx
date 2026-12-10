@@ -129,13 +129,14 @@ const Orders = () => {
 				/>
 				<div className="flex flex-col gap-10 items-center">
 					<div className="hidden md:flex flex-col gap-[1px] max-w-full overflow-x-auto relative min-h-[120px]">
-						<div className="grid grid-cols-[165px_230px_182px_148px_140px_208px_110px] font-bold">
+						<div className="grid grid-cols-[165px_210px_182px_110px_130px_188px_150px_110px] font-bold">
 							<TableCell title="Номер замовлення"/>
 							<TableCell title="Покупець"/>
 							<TableCell title="Статус"/>
 							<TableCell title="Дата"/>
 							<TableCell title="Загальна сума"/>
 							<TableCell title="Фін статус"/>
+							<TableCell title="CRM"/>
 							<TableCell title="Редагувати" classes="px-auto"/>
 						</div>
 						{loading && (
