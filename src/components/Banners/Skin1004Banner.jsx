@@ -41,7 +41,7 @@ const Skin1004Banner = () => {
 						CALM. REPAIR. GLOW.
 					</div>
 					<div className="mt-[3vw] font-roboto font-normal text-[#EC7080] text-[3.6vw] leading-[4.2vw] max-w-[66vw]">
-						Цієї осені твоя шкіра потребує особливого догляду!
+						Цього сезону твоя шкіра потребує особливого догляду!
 					</div>
 				</div>
 
@@ -88,7 +88,7 @@ const Skin1004Banner = () => {
 							<span className="text-[7.92vw]">GLOW.</span>
 							{/* second text — aligned in height to the GLOW block */}
 							<span className="w-[18.4vw] font-roboto font-normal normal-case tracking-normal text-[1.88vw] leading-[2.01vw]">
-								Цієї осені твоя шкіра потребує особливого догляду!
+								Цього сезону твоя шкіра потребує особливого догляду!
 							</span>
 						</div>
 					</div>
