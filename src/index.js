@@ -16,6 +16,7 @@ import store, {persistor} from "./redux/store";
 import {PersistGate} from "redux-persist/integration/react";
 import ErrorBoundary from "./components/ErrorBoundary/ErrorBoundary";
 import {reportWebVitals} from "./ads/WebVitals";
+import {captureTrafficSource} from "./ads/trafficSource";
 
 if (
 	process.env.NODE_ENV === "production" &&
@@ -25,6 +26,8 @@ if (
 		`https://www.beautyblossom.com.ua${window.location.pathname}${window.location.search}${window.location.hash}`
 	);
 }
+
+captureTrafficSource();
 
 axios.interceptors.response.use(
 	(response) => response,

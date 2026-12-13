@@ -14,6 +14,7 @@ import {useNavigate} from "react-router-dom";
 import {v4 as uuidv4} from "uuid";
 import {trackPurchase} from "../../ads/AdEvents";
 import {trackCheckoutBegin, trackPaymentInfo, trackShippingInfo} from "../../ads/Ecommerce";
+import {getTrafficSource} from "../../ads/trafficSource";
 
 const COURIER_DELIVERY_TYPE = 1;
 const POST_OFFICE_DELIVERY_TYPE = 2;
@@ -318,6 +319,7 @@ const OrderPlacementPage = () => {
 				number:       normalizedPhone,
 				orderedItems:   normalizedOrderedItems,
 				idempotencyKey: idempotencyKeyRef.current,
+				source:         getTrafficSource(),
 			};
 
 			if (normalizedDataToSend.comments === null) {
