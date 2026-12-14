@@ -70,7 +70,7 @@ const TableRow = ({order, isSelected, onRowClick, onEditClick}) => {
 	return (
 		<div
 			onClick={() => onRowClick(order.orderNumber)}
-			className={`grid grid-cols-[165px_210px_182px_110px_130px_188px_150px_110px] ${selectionClasses}`}
+			className={`grid grid-cols-[140px_190px_170px_100px_110px_175px_115px_60px] ${selectionClasses}`}
 		>
 			<TableCell title={order.orderNumber}/>
 			<TableCell title={`${order.firstName} ${order.lastName}`}/>
